@@ -61,8 +61,8 @@ public static bool bAllowFastbuild;
 
 ### FastBuild.cs
 
-[TODO]
-Under the system folder of UnrealBuildTool, you need to add a new file called FastBuild.cs
+[TODO - Add a proper setup for FastBuild.cs]
+For now, copying how UnrealBuildTool/System/SNDBS.cs is implemented will get you most of the way. Instead of constructing a .bat, you just need to construct a .bff.
 
 
 # Fixing Compilation Errors
