@@ -1,0 +1,70 @@
+There's been bit of interest in all the steps required to get fastbuild to compile Unreal Engine 4, so I've put this Wiki together with all the steps required. For reference I'm using the unmodified 4.10 branch for GitHub, and unmodified v0.88 fastbuild.
+
+These are just the basic steps to get it building. A lot of improvements can be made.
+
+# Setting up FASTBuild
+
+Due to how fastbuild works you can pretty much place it where you want. I keep mine within the engine, with the following file structure.
+* UE4
+* * Engine
+* * * Extras
+* * * * FASTBuild
+* * * * * FBuild.exe
+* * * * * SDK 
+
+Inside your SDK, setup junction lines to your Windows SDK folder, as well as your Visual Studio 2015 folder.
+
+# Modifying the Engine
+
+There are a few files we need to modify, these are:
+- ActionGraph.cs
+- BuildConfiguration.cs
+- UEBuildPlatform.cs
+- UEBuildWindows.cs
+
+We also need to add a new file to generate a BFF file from the provided actions list. For this, I'm only going to focus on the Windows platform.
+
+### UEBuildPlatform.cs
+
+In IUEBuildPlatform, add a new function
+- bool CanUseFastbuild();
+
+In UEBuildPlatform, add a new function
+- public virtual bool CanUseFastbuild() { return false; }
+
+### UEBuildWindows.cs
+
+In WindowsPlatform, add a new function
+- public override bool CanUseFastbuild() { return true; }
+
+### ActionGraph.cs
+
+In ActionGraph::ExecuteActions, add the following bit of code. I've added it between the check for XGE and Distcc.
+
+```
+if (!bUsedXGE && BuildConfiguration.bAllowFastbuild) 
+{
+	ExecutorName = "Fastbuild";
+	Result = FastBuild.ExecuteActions (ActionsToExecute);
+	// don't do local compilation
+	bUsedXGE = true;
+}
+```
+
+### BuildConfiguration.cs
+
+Near similar lines for Distcc/SNDBS, add:
+```
+[XmlConfig]
+public static bool bAllowFastbuild;
+```
+
+### FastBuild.cs
+
+[TODO]
+Under the system folder of UnrealBuildTool, you need to add a new file called FastBuild.cs
+
+
+# Fixing Compilation Errors
+
+Unreal has a fair few compilation errors which need to be resolved before using FASTBuild with certain settings. Whether or not you hit them depends on your project as the unity build system covers many of them up.
