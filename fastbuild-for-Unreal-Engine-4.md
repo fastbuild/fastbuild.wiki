@@ -65,6 +65,21 @@ Near similar lines for Distcc/SNDBS, add:
 public static bool bAllowFastbuild;
 ```
 
+Inside LoadDefaults(), set
+
+```
+bAllowFastbuild = true;
+```
+
+Inside ValidateConfiguration, add
+
+```
+if (!BuildPlatform.CanUseFastbuild()) 
+{
+	bAllowFastbuild = false;
+}
+```
+
 ### FastBuild.cs
 
 [TODO - Add working FastBuild.cs]
