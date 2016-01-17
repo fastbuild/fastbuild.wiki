@@ -1,4 +1,4 @@
-There's been bit of interest in all the steps required to get fastbuild to compile Unreal Engine 4, so I've put this page together with all the steps required. For reference I'm using the unmodified 4.10 branch for GitHub, and unmodified v0.88 fastbuild.
+There's been a bit of interest in all the steps required to get fastbuild to compile Unreal Engine 4, so I've put this page together with all the steps required. For reference I'm using the unmodified 4.10 branch for GitHub, and unmodified v0.88 fastbuild.
 
 These are just the basic steps to get it building. A lot of improvements can be made.
 
@@ -27,15 +27,21 @@ We also need to add a new file to generate a BFF file from the provided actions 
 ### UEBuildPlatform.cs
 
 In IUEBuildPlatform, add a new function
-- bool CanUseFastbuild();
+```
+bool CanUseFastbuild();
+```
 
 In UEBuildPlatform, add a new function
-- public virtual bool CanUseFastbuild() { return false; }
+```
+public virtual bool CanUseFastbuild() { return false; }
+```
 
 ### UEBuildWindows.cs
 
 In WindowsPlatform, add a new function
-- public override bool CanUseFastbuild() { return true; }
+```
+public override bool CanUseFastbuild() { return true; }
+```
 
 ### ActionGraph.cs
 
