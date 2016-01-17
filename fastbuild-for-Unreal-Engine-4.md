@@ -1,4 +1,4 @@
-There's been a bit of interest in all the steps required to get fastbuild to compile Unreal Engine 4, so I've put this page together with all the steps required. For reference I'm using the unmodified 4.10 branch for GitHub, and unmodified v0.88 fastbuild.
+There's been a bit of interest in all the steps required to get fastbuild to compile Unreal Engine 4, so I've put this page together with all the steps required. For reference I'm using the unmodified 4.10 branch from GitHub, and unmodified v0.88 fastbuild.
 
 These are just the basic steps to get it building. A lot of improvements can be made.
 
