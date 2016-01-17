@@ -68,4 +68,5 @@ For now, copying how UnrealBuildTool/System/SNDBS.cs is implemented will get you
 
 # Fixing Compilation Errors
 
-Unreal has a fair few compilation errors which need to be resolved before using FASTBuild with certain settings. Most of them are include issues, so Whether or not you hit them depends on your project as the unity build system covers many of them up. Other issues include a (apparently unreported) bug with how VC++ compiles from preprocessed source, which becomes apparent when forcing Warnings as Errors on.
+Unreal has a fair few compilation errors which need to be resolved before using FASTBuild with certain settings. Most of them are include issues, so Whether or not you hit them depends on your project as the unity build system covers many of them up. 
+Other issues include a (apparently unreported) bug with how VC++ compiles from preprocessed source, which becomes apparent when forcing Warnings as Errors on.
