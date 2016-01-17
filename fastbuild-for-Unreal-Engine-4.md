@@ -90,8 +90,6 @@ if (!BuildPlatform.CanUseFastbuild())
 
 **NOTE: This is only a preliminary version to show the basics, a much more neater version is coming by next week (24/01/2016). If you're not in a rush, wait until that one!**
 
-This version of the BFF generation code only works on Windows platform using Visual Studio 2015. It does not yet support precompiled headers.
-
 For now, copying how UnrealBuildTool/System/SNDBS.cs is implemented will get you most of the way. Instead of constructing a .bat, you just need to construct a .bff.
 
 
