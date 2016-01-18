@@ -88,7 +88,7 @@ if (!BuildPlatform.CanUseFastbuild())
 
 ### FastBuild.cs
 
-**NOTE: This is only a preliminary version to show the basics, a much more neater version is coming by next week (24/01/2016). If you're not in a rush, wait until that one!**
+**NOTE: A complete version with code for full VS 2015 + Windows support is coming soon, by (27/01/2016)**
 
 For now, copying how UnrealBuildTool/System/SNDBS.cs is implemented will get you most of the way. Instead of constructing a .bat, you just need to construct a .bff.
 
