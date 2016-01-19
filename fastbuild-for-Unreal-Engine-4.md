@@ -48,12 +48,18 @@ public override bool CanUseFastbuild() { return true; }
 In ActionGraph::ExecuteActions, add the following bit of code. I've added it between the check for XGE and Distcc.
 
 ```
-if (!bUsedXGE && BuildConfiguration.bAllowFastbuild) 
+if (!bUsedXGE && BuildConfiguration.bAllowFastbuild)
 {
-	ExecutorName = "Fastbuild";
-	Result = FastBuild.ExecuteActions (ActionsToExecute);
-	// don't do local compilation
-	bUsedXGE = true;
+    ExecutorName = "Fastbuild";
+
+    FastBuild.ExecutionResult FastBuildResult = FastBuild.ExecuteActions(ActionsToExecute);
+    if (FastBuildResult != FastBuild.ExecutionResult.Unavailable)
+    {
+        ExecutorName = "XGE";
+        Result = (FastBuildResult == FastBuild.ExecutionResult.TasksSucceeded);
+        // don't do local compilation
+        bUsedXGE = true;
+    }
 }
 ```
 
