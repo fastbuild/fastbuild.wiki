@@ -88,7 +88,7 @@ if (!BuildPlatform.CanUseFastbuild())
 
 ### FastBuild.cs
 
-**NOTE: This is still a work in progress and hasn't been heavily tested. Let me know if something does not work by submitting an issue [here](https://github.com/ClxS/fastbuild-ue4/issues) **
+** NOTE: This is still a work in progress and hasn't been heavily tested. Let me know if something does not work by submitting an issue [here](https://github.com/ClxS/fastbuild-ue4/issues) **
 
 https://github.com/ClxS/fastbuild-ue4/blob/master/FastBuild.cs
 This is a quick example for how to generate a BFF from the Actions provided by the Unreal Build Tool. There are a still a few major improvements to make which will be improved in later revisions, such as:
