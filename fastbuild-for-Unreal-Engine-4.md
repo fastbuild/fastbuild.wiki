@@ -90,8 +90,17 @@ if (!BuildPlatform.CanUseFastbuild())
 
 **NOTE: A complete example with the full code for full VS 2015 + Windows support is coming soon, by (27/01/2016)**
 
-For now, copying how UnrealBuildTool/System/SNDBS.cs is implemented will get you most of the way. Instead of constructing a .bat, you just need to construct a .bff.
+https://github.com/ClxS/fastbuild-ue4/blob/master/FastBuild.cs
+This is a quick example for how to generate a BFF from the Actions provided by the Unreal Build Tool. There are a still a few major improvements to make which will be improved in later revisions, such as:
+- Improve ReadCommand()
+- Support platforms other than Windows/VS2015
+- Change FBuild location to use an environment variable, rather than hard coded paths
+- Test which ExtraFiles VS2015 actually needs. I just grabbed the common ones.
+- Add PreBuildDependencies node to DLL, so that it'll be possible to combine both object compilation and linking into a single pass.
+- It will likely require an addition to fastbuild, but we would see performance improvements if we wrote to a an already parsed binary format, and read that rather than parsing the BFF as they can be quite large. (10,000 lines for UE4Editor)
 
+A few things of note:
+- It uses the DLL node for all linking steps. This is because FBuild's node types do not strictly do that but just describe behaviour. The DLL node is the only one which clearly fits our requirements. (I think?)
 
 # Fixing Compilation Errors
 
