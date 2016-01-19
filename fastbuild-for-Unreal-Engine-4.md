@@ -75,6 +75,7 @@ Inside LoadDefaults(), set
 
 ```
 bAllowFastbuild = true;
+bUsePCHFiles = false; //temporary until compilation issue fixed
 ```
 
 Inside ValidateConfiguration(), add
