@@ -77,12 +77,6 @@ Inside LoadDefaults(), set
 bAllowFastbuild = true;
 ```
 
-Also, near the bottom of LoadDefaults(), add:
-
-```
-bUsePCHFiles= false; //This is only temporary and will be removed once bff support is added.
-```
-
 Inside ValidateConfiguration(), add
 
 ```
