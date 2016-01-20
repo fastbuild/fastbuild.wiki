@@ -101,7 +101,7 @@ This is a quick example for how to generate a BFF from the Actions provided by t
 - It will likely require an addition to fastbuild, but we would see performance improvements if we wrote to a an already parsed binary format, and read that rather than parsing the BFF as they can be quite large. (10,000 lines for UE4Editor)
 
 A few things of note:
-- It uses the DLL node for all linking steps. This is because FBuild's node types do not strictly do that but just describe behaviour. The DLL node is the only one which clearly fits our requirements. (I think?)
+- It uses the DLL node for all linking steps. This is because FBuild's node types aren't strictly for certain steps, but just describe behaviour. The DLL node is the only one which fits our requirements. (I think?)
 
 # Fixing Compilation Errors
 
