@@ -75,6 +75,7 @@ Inside LoadDefaults(), set
 
 ```
 bAllowFastbuild = true;
+bUsePDBFiles = false; //Only required if you're using MSVC
 bUsePCHFiles = false; //temporary until compilation issue fixed
 ```
 
