@@ -1,4 +1,4 @@
-There's been a bit of interest in all the steps required to get fastbuild to compile Unreal Engine 4, so I've put this page together with all the steps required. For reference I'm using the unmodified 4.10 branch from GitHub, and unmodified v0.88 fastbuild.
+There's been a bit of interest in all the steps required to get fastbuild to compile Unreal Engine 4, so I've put this page together with all the steps required. For reference I'm using the unmodified 4.10 branch from GitHub, and a slightly modified v0.88 fastbuild.
 
 These are just the basic steps to get it building. A lot of improvements can be made.
 
@@ -13,6 +13,20 @@ Due to how fastbuild works you can pretty much place it where you want. I keep m
 * * * * * SDK 
 
 Inside your SDK, setup junction lines to your Windows SDK folder, as well as your Visual Studio 2015 folder.
+
+# Modifying fastbuild
+
+Until a proper fix is implemented, I've used a small workaround to fix a bug with Fastbuild where DLL nodes using LIB.exe get reported as EXE_NODEs, so cannot be used as dependencies. To fix this, go to FunctionExecutable::DependOnNode, and add the following block.
+
+```
+// an external executable ?
+if (node->GetType() == Node::EXE_NODE)
+{
+	// depend on ndoe - will use exe output at build time
+	nodes.Append(Dependency(node));
+	return true;
+}
+```
 
 # Modifying the Engine
 
