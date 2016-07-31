@@ -1,3 +1,13 @@
+UE4 support is kindly provided by cjsu's plugin script for Unreal 4.
+You can find the script and documentation here: https://github.com/cjsu/fastbuild-ue4
+
+
+***
+
+# Documentation below will be removed when migration to cjsu/fastbuild-ue4 is complete
+
+***
+
 There's been a bit of interest in all the steps required to get fastbuild to compile Unreal Engine 4, so I've put this page together with all the steps required. For reference I'm using the unmodified 4.10 branch from GitHub, and a slightly modified v0.88 fastbuild.
 
 These are just the basic steps to get it building. A lot of improvements can be made.
